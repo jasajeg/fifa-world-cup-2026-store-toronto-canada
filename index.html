@@ -3,42 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIFA 2026 Official Merch Store</title>
+    <title>FIFA World Cup 2026 Storefront — Toronto</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="header-container">
-            <h1>World Cup 2026 Store</h1>
-            <div class="controls">
-                <div class="controls">
-                <a href="about.html" style="background-color: var(--primary-color); color: white; padding: 10px 15px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 14px; display: flex; align-items: center;">👋 Meet the Developer</a>
-                
-                <input type="text" id="search-bar" placeholder="Search team or gear...">
-                
-                <select id="category-filter">
-                <input type="text" id="search-bar" placeholder="Search team or gear...">
-                
-                <select id="category-filter">
-                    <option value="all">All Categories</option>
-                    <option value="jerseys">Jerseys & Kits</option>
-                    <option value="equipment">Equipment</option>
-                    <option value="accessories">Accessories</option>
-                </select>
+    <header class="navbar">
+        <div class="nav-brand">
+            <h1>⚽ FIFA World Cup 2026 Store</h1>
+            <span class="badge">Toronto Host City</span>
+        </div>
 
-                <select id="sort-filter">
-                    <option value="default">Sort by: Default</option>
-                    <option value="low-high">Price: Low to High</option>
-                    <option value="high-low">Price: High to Low</option>
-                </select>
-            </div>
+        <div class="controls">
+            <a href="about.html" class="dev-btn">👋 Meet the Developer</a>
+
+            <input type="text" id="search-bar" placeholder="Search team or gear...">
+
+            <select id="category-filter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="jerseys">Official Jerseys</option>
+                <option value="equipment">Equipment</option>
+                <option value="accessories">Accessories</option>
+                <option value="developer">Developer Special</option>
+            </select>
+
+            <select id="currency-selector" aria-label="Select currency">
+                <option value="CAD">🇨🇦 CAD ($)</option>
+                <option value="USD">🇺🇸 USD ($)</option>
+                <option value="MXN">🇲🇽 MXN ($)</option>
+            </select>
+
+            <button id="cart-toggle-btn" class="cart-btn" aria-label="Open shopping cart">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </button>
         </div>
     </header>
 
     <main>
-        <div id="loading-spinner">Loading inventory...</div>
-        <div id="product-grid" class="grid-container hidden"></div>
+        <div id="product-grid" class="product-grid"></div>
     </main>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Cart">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="close-cart-btn" class="close-btn" aria-label="Close cart">&times;</button>
+        </div>
+
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items injected by script.js -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <span>Subtotal:</span>
+                <strong id="cart-subtotal">$0.00 CAD</strong>
+            </div>
+            <button id="checkout-btn" class="checkout-btn">Checkout (Demo)</button>
+            <button id="clear-cart-btn" class="clear-btn">Clear Cart</button>
+        </div>
+    </aside>
 
     <script src="script.js"></script>
 </body>
